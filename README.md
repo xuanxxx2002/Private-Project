@@ -69,9 +69,7 @@
 
 ### 截圖
 
-<!-- 將截圖放至 images/yolov5_heart_platform/ 後取消註解 -->
-<!-- ![首頁](./images/yolov5_heart_platform/index.png) -->
-<!-- ![偵測結果](./images/yolov5_heart_platform/result.png) -->
+![image](https://github.com/xuanxxx2002/Private-Project/blob/main/yolov5_heart_platform/h1_1.png)
 
 ---
 
