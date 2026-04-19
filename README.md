@@ -11,6 +11,9 @@
 |------|------|----------|------|
 | [選課系統](#-選課系統) | Full-Stack Web | Spring Boot · Vue 3 · PostgreSQL · Redis | 2024 |
 | [心臟超音波逆流檢測平台](#-心臟超音波逆流檢測平台) | AI + Web | YOLOv5 · Roboflow · PHP · Bootstrap | 2023 |
+| [wiki-word2vec-trainer](#-wiki-word2vec-trainer) | NLP / ML | Word2Vec · CKIP · Wikipedia 中文語料 | 2026 |
+| [char-embedding-similarity](#-char-embedding-similarity) | NLP / ML | Word2Vec · PyTorch Geometric · CKIP | 2026 |
+| [sentence-transformer-similarity](#-sentence-transformer-similarity) | NLP / ML | Sentence-Transformers · Cosine Similarity | 2026 |
 
 ---
 
@@ -70,6 +73,77 @@
 ### 截圖
 
 ![image](https://github.com/xuanxxx2002/Private-Project/blob/main/yolov5_heart_platform/h1_1.png)
+
+---
+
+## wiki-word2vec-trainer
+
+> 文件：[wiki-word2vec-trainer/README.md](./wiki-word2vec-trainer/README.md)
+
+使用 **Wikipedia 中文語料**訓練詞級與字級 Word2Vec 嵌入向量，輸出 JSON 查表供下游 NLP 任務使用（如 char-embedding-similarity）。
+
+### 技術棧
+
+| 層級 | 技術 |
+|------|------|
+| 模型訓練 | Word2Vec（Gensim）· Skip-gram / CBOW |
+| 中文斷詞 | CKIP Transformers |
+| 語料來源 | Wikipedia 中文 JSONL |
+| 輸出格式 | JSON 查表（word2idx / idx2embed） |
+
+### 主要功能
+
+- 同時訓練**詞級**與**字元級**兩種 Word2Vec 模型
+- CKIP Transformers 中文斷詞（支援 GPU 加速）
+- 統一的 `config.yaml` 控制所有參數（embedding 維度、min_count、Skip-gram/CBOW 切換）
+- 輸出 JSON 查表可直接銜接 char-embedding-similarity 使用
+
+---
+
+## char-embedding-similarity
+
+> 文件：[char-embedding-similarity/README.md](./char-embedding-similarity/README.md)
+
+使用字元級與詞級嵌入向量將中文句子轉換為語意向量，計算句間 Cosine Similarity，並以 PyTorch Geometric 建立同質圖進行視覺化。
+
+### 技術棧
+
+| 層級 | 技術 |
+|------|------|
+| Embedding | Word2Vec 查表（字元級 / 詞級） |
+| 中文斷詞 | CKIP Transformers（詞級用） |
+| 圖神經網路 | PyTorch Geometric |
+| 視覺化 | NetworkX · Matplotlib |
+
+### 主要功能
+
+- **字元級 Cosine Similarity** — 逐字元查表，計算句子相似度矩陣
+- **詞級 vs 字元級對比** — 兩種方法並排比較（搭配 wiki-word2vec-trainer）
+- **同質圖建構** — 以句向量為節點特徵，建立全連結圖並輸出 `sentence_graph.png`
+- 首次執行自動從 Google Drive 下載 embedding 檔
+
+---
+
+## sentence-transformer-similarity
+
+> 文件：[sentence-transformer-similarity/README.md](./sentence-transformer-similarity/README.md)
+
+使用預訓練 **Sentence-Transformers** 模型將英文句子編碼為語意向量，以 Cosine Similarity 計算句子間相似度，支援多模型切換。
+
+### 技術棧
+
+| 層級 | 技術 |
+|------|------|
+| 模型 | Sentence-Transformers（HuggingFace） |
+| 相似度計算 | L2 Normalization · Cosine Similarity |
+| 設定管理 | YAML config |
+
+### 主要功能
+
+- 支援多種預訓練模型（`all-MiniLM-L6-v2`、`all-mpnet-base-v2`、多語言版等）
+- 輸出 Cosine Similarity 矩陣，直觀呈現語意距離
+- 統一 `config.yaml` 設定，新增句子或換模型無需改程式碼
+- 首次執行自動下載預訓練模型
 
 ---
 
