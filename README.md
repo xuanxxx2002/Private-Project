@@ -14,6 +14,7 @@
 | [wiki-word2vec-trainer](#-wiki-word2vec-trainer) | NLP / ML | Word2Vec · CKIP · Wikipedia 中文語料 | 2026 |
 | [char-embedding-similarity](#-char-embedding-similarity) | NLP / ML | Word2Vec · PyTorch Geometric · CKIP | 2026 |
 | [sentence-transformer-similarity](#-sentence-transformer-similarity) | NLP / ML | Sentence-Transformers · Cosine Similarity | 2026 |
+| [LexAI](#-lexai) | AI + Full-Stack Web | Spring Boot · Vue 3 · FastAPI · Sentence-Transformers · Faiss | 2026 |
 
 ---
 
@@ -144,6 +145,33 @@
 - 輸出 Cosine Similarity 矩陣，直觀呈現語意距離
 - 統一 `config.yaml` 設定，新增句子或換模型無需改程式碼
 - 首次執行自動下載預訓練模型
+
+---
+
+## LexAI
+
+> 文件：[LexAI/README.md](./LexAI/README.md)
+
+繁體中文合約智慧分析平台。使用者上傳合約 PDF，AI 自動偵測風險條款、對照法條（民法、勞基法等 2017 條），生成高 / 中 / 低風險報告，並支援自然語言法律問答。
+
+### 技術棧
+
+| 層級 | 技術 |
+|------|------|
+| 主後端 | Spring Boot 4 · Spring Security · JWT · PostgreSQL 16 · Redis 7 |
+| AI 服務 | Python FastAPI · pdfplumber · Sentence-Transformers · Faiss · scikit-learn |
+| 前端 | Vue 3 · Pinia · Vue Router · Tailwind CSS · Vite |
+| 部署 | Docker Compose |
+| 文件 | Swagger UI（SpringDoc OpenAPI） |
+
+### 主要功能
+
+- PDF 上傳與條款切分（依條文格式自動解析）
+- 風險條款偵測（單方終止權、免責條款、過高違約金等），分高 / 中 / 低三級
+- 全國法規資料庫爬蟲，涵蓋民法、勞基法、消保法等 6 部法律共 2017 條
+- Sentence-Transformers + Faiss 語意搜尋，自然語言查詢最相關法條
+- 合約問答：針對已上傳合約提問，自動比對最相關條款與法條
+- JWT 雙 Token 認證與角色權限控制
 
 ---
 
